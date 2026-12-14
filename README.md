@@ -26,17 +26,28 @@ python -m src.main
 ```
 The script retrieves daily data using `yfinance`, saves it under `data/raw/`, creates lag/rolling features, evaluates a time-ordered test split, and saves charts and predictions under `outputs/`.
 
+## Extra commands
+```bash
+python scripts/summarize_data.py   # text summary of the downloaded data (after the first run)
+pip install pytest
+python -m pytest                   # unit tests (no internet needed)
+```
+
 ## Repository structure
 ```text
 nvidia-stock-market-history/
-├── data/                 # Downloaded data (not committed)
-├── outputs/              # Generated charts and predictions
-├── src/
-│   ├── data.py
-│   ├── features.py
-│   ├── model.py
-│   └── main.py
+├── config/                # Ticker, dates, features and model settings
+├── data/
+│   ├── raw/               # downloaded prices (not committed)
+│   └── processed/         # derived datasets (not committed)
+├── docs/                  # Methodology and data notes
+├── outputs/               # Generated charts, metrics, predictions
+├── scripts/               # Data summary script
+├── src/                   # data.py, features.py, model.py, main.py
+├── tests/                 # Unit tests
 ├── requirements.txt
+├── pytest.ini
+├── LICENSE
 └── README.md
 ```
 
@@ -45,3 +56,6 @@ The code requests public historical price data for ticker `NVDA` through Yahoo F
 
 ## Method
 The baseline predicts the next trading day's closing price using lagged prices, returns, rolling means, and volume. A chronological split is used to reduce look-ahead leakage. This is a learning demonstration, not a production forecasting system.
+
+## License
+MIT — see [LICENSE](LICENSE).

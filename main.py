@@ -1,10 +1,8 @@
-from pathlib import Path
 import matplotlib.pyplot as plt
+from config import settings
 from .data import download_history
 from .features import build_features
 from .model import train_baseline
-
-ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     print("Downloading NVDA daily history...")
@@ -12,8 +10,8 @@ def main():
     features = build_features(raw)
     model, metrics, results = train_baseline(features)
 
-    out = ROOT / "outputs"
-    out.mkdir(exist_ok=True)
+    out = settings.OUTPUTS_DIR
+    out.mkdir(parents=True, exist_ok=True)
     results.to_csv(out / "test_predictions.csv")
     (out / "metrics.txt").write_text(
         "Chronological holdout metrics (educational baseline)\n" +
@@ -36,7 +34,7 @@ def main():
     plt.plot(results.index, results["actual_next_close"], label="Actual")
     plt.plot(results.index, results["predicted_next_close"], label="Predicted")
     plt.title("Baseline: Next-Day Close on Holdout Period")
-    plt.xlabel("Test row")
+    plt.xlabel("Date")
     plt.ylabel("Price (USD)")
     plt.legend()
     plt.tight_layout()
